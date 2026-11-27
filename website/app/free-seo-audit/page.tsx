@@ -69,10 +69,13 @@ export default function Page() {
               <h2 style={{ font: "var(--type-h3)", color: "var(--text-strong)", margin: 0 }}>Request your free audit</h2>
               <label style={lab}>Your name *<input name="name" required autoComplete="name" placeholder="Your name" style={field} /></label>
               <label style={lab}>Email *<input type="email" name="email" required autoComplete="email" placeholder="Where we send your report" style={field} /></label>
+              <label style={lab}>Phone *<input type="tel" name="phone" required minLength={10} autoComplete="tel" placeholder="Best number to reach you" style={field} /></label>
+              <p style={{ font: "var(--type-caption)", color: "var(--text-muted)", margin: "-8px 0 0" }}>We use this number to reach you about your request.</p>
               <label style={lab}>Business name *<input name="business" required autoComplete="organization" placeholder="Your business name" style={field} /></label>
-              <label style={lab}>Your website<input type="text" inputMode="url" name="website" autoComplete="url" placeholder="Your website address" style={field} /></label>
-              <label style={lab}>City<input name="city" autoComplete="address-level2" placeholder="Where you do business" style={field} /></label>
-              <button type="submit" style={{ minHeight: "var(--control-h, 44px)", borderRadius: "var(--radius-control, 999px)", border: 0, background: "var(--text-strong)", color: "var(--white)", font: "var(--type-button)", cursor: "pointer" }}>
+              <label style={lab}>Your website *<input type="text" inputMode="url" name="website" required autoComplete="url" placeholder="Your website address" style={field} /></label>
+              <label style={lab}>City *<input name="city" required autoComplete="address-level2" placeholder="Where you do business" style={field} /></label>
+              <label style={lab}>Tell us a little about what you need *<textarea name="message" rows={3} required minLength={10} placeholder="A sentence or two is plenty." style={field} /></label>
+        <button type="submit" style={{ minHeight: "var(--control-h, 44px)", borderRadius: "var(--radius-control, 999px)", border: 0, background: "var(--text-strong)", color: "var(--white)", font: "var(--type-button)", cursor: "pointer" }}>
                 Send me my free audit
               </button>
               <p style={{ font: "var(--type-caption)", color: "var(--text-muted)", margin: 0, textAlign: "center" }}>
