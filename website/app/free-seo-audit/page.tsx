@@ -6,6 +6,7 @@ import { pageMeta, breadcrumbSchema, serviceSchema } from "@/lib/seo";
 import JsonLd from "../_components/JsonLd";
 import SiteNav from "../_components/SiteNav";
 import { site } from "@/lib/site.config";
+import FormGuard from "@/app/_components/FormGuard";
 
 const PATH = "/free-seo-audit/";
 const TITLE = "Free Written SEO Audit for Local Businesses | Provo SEO Pros";
@@ -64,7 +65,7 @@ export default function Page() {
               <p style={{ font: "var(--type-body-lg)", color: "var(--white)", margin: 0, fontWeight: 700 }}>No cost. No obligation. No sales pressure.</p>
             </div>
             <form method="post" action="/api/lead/" style={{ ...card, display: "grid", gap: 16, boxShadow: "0 18px 50px rgba(10, 30, 70, .28)", border: 0 }}><div aria-hidden="true" style={{position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden"}}><label>Leave this empty<input type="text" name="fax_number_2" tabIndex={-1} autoComplete="off" defaultValue="" /></label></div>
-              <input type="hidden" name="form" value="free-seo-audit" />
+              <input type="hidden" name="form" value="free-seo-audit" /><FormGuard />
               <input type="hidden" name="service" value="Free Written SEO Audit" />
               <h2 style={{ font: "var(--type-h3)", color: "var(--text-strong)", margin: 0 }}>Request your free audit</h2>
               <label style={lab}>Your name *<input name="name" required autoComplete="name" placeholder="Your name" style={field} /></label>

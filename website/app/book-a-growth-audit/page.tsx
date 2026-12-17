@@ -5,6 +5,7 @@ import { site } from "@/lib/site.config";
 import SiteNav from "../_components/SiteNav";
 import { pageMeta, breadcrumbSchema } from "@/lib/seo";
 import JsonLd from "../_components/JsonLd";
+import FormGuard from "@/app/_components/FormGuard";
 
 export const metadata = pageMeta({ title: "Book a Free Growth Audit | Provo SEO Pros", description: "Book a free 30-minute Growth Audit call with Provo SEO Pros. We reply within one business day.", path: "/book-a-growth-audit/" });
 
@@ -23,7 +24,7 @@ export default function Page() {
         getting in the way of more inquiries. We reply within one business day to set up your call.
       </p>
       <form method="post" action="/api/lead/" style={{ display: "grid", gap: 18, marginTop: 32 }}><div aria-hidden="true" style={{position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden"}}><label>Leave this empty<input type="text" name="fax_number_2" tabIndex={-1} autoComplete="off" defaultValue="" /></label></div>
-        <input type="hidden" name="form" value="book-a-growth-audit" />
+        <input type="hidden" name="form" value="book-a-growth-audit" /><FormGuard />
         <label style={lab}>Your name *<input name="name" required autoComplete="name" placeholder="Your name" style={field} /></label>
         <label style={lab}>Email *<input type="email" name="email" required autoComplete="email" placeholder="Your email address" style={field} /></label>
         <label style={lab}>Phone *<input type="tel" name="phone" required minLength={10} autoComplete="tel" placeholder="Best number to reach you" style={field} /></label>

@@ -1,24 +1,115 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site.config";
-import { buildSummary, trimFields, validateLead } from "@/lib/lead";
+import { buildSummary, trimFields, validateLead, type LeadFields } from "@/lib/lead";
+import { checkSpam, fingerprint, RecentTracker, tooFast } from "@/lib/spam";
 
 // Every form on the site posts here; this forwards to the GHL inbound webhook.
 // /service-page collects the webhook up front and writes it into site.config.ts
 // as `leadWebhook`. Until then, submissions return a clear error instead of
 // vanishing - a lead disappearing silently is the worst failure a money page has.
+//
+// Spam never reaches GoHighLevel. A dropped submission still gets the normal
+// thank-you redirect, so the sender learns nothing, and is written to the log
+// (and to SPAM_LOG_WEBHOOK_URL when that is set) so a wrongly dropped lead can be found.
+
+const TEN_MINUTES = 10 * 60 * 1000;
+const perSender = new RecentTracker(TEN_MINUTES, 3); // 3 sends per address every 10 minutes
+const repeats = new RecentTracker(TEN_MINUTES, 1); // the same message from the same email, once
+
+// Turnstile is on only when BOTH keys are set. The page needs the site key to show the
+// check and this handler needs the secret to verify it. On Vercel a deployment keeps the
+// settings it was built with, so add both keys first and then redeploy: never one alone.
+const turnstileOn = () => Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY);
+
+function clientIp(request: Request): string {
+  return (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
+}
+
+/** "unavailable" (Cloudflare did not answer) lets the lead through: an outage must never cost a lead. */
+async function verifyTurnstile(token: string, ip: string, secret: string): Promise<"ok" | "fail" | "unavailable"> {
+  if (!token) return "fail";
+  try {
+    const body = new URLSearchParams({ secret, response: token });
+    if (ip !== "unknown") body.set("remoteip", ip);
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return "unavailable";
+    const data = (await res.json()) as { success?: boolean };
+    return data.success ? "ok" : "fail";
+  } catch {
+    return "unavailable";
+  }
+}
+
+async function logDrop(reason: string, f: LeadFields, ip: string, page: string) {
+  const entry = {
+    dropped: reason,
+    form: f.form ?? "",
+    name: f.name ?? "",
+    email: f.email ?? "",
+    phone: f.phone ?? "",
+    business: f.business ?? "",
+    message: (f.message ?? "").slice(0, 600),
+    page,
+    ip,
+    at: new Date().toISOString(),
+  };
+  console.warn("[lead-dropped]", JSON.stringify(entry));
+  const hook = process.env.SPAM_LOG_WEBHOOK_URL;
+  if (!hook) return;
+  try {
+    await fetch(hook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+      signal: AbortSignal.timeout(4000),
+    });
+  } catch {
+    // The log is a convenience. Never let it break the form.
+  }
+}
 
 export async function POST(request: Request) {
   const form = await request.formData();
   const payload = trimFields(Object.fromEntries(form.entries()));
+  const thankYou = () => NextResponse.redirect(new URL("/thank-you/", request.url), 303);
+  const page = request.headers.get("referer") ?? "";
+  const ip = clientIp(request);
 
   // Spam trap: every form carries a hidden "fax_number_2" field that people never
   // see. Bots fill it in. Bot posts, and posts missing any required field, get the
   // normal thank-you redirect but are never sent to GoHighLevel. Browsers enforce
   // `required`, so only bots and scripts reach the failing branch.
   if (!validateLead(payload).ok) {
-    return NextResponse.redirect(new URL("/thank-you/", request.url), 303);
+    return thankYou();
   }
+
+  const elapsed = payload.fs_e;
+  const turnstileToken = payload["cf-turnstile-response"] ?? "";
   delete payload.fax_number_2;
+  delete payload.fs_e;
+  delete payload["cf-turnstile-response"];
+
+  // Cheapest checks first. Each one that fails drops the submission.
+  let drop = "";
+  if (tooFast(elapsed)) drop = "too-fast";
+  if (!drop) {
+    const verdict = checkSpam(payload);
+    if (verdict.spam) drop = `content:${verdict.reason}`;
+  }
+  if (!drop && ip !== "unknown" && perSender.over(ip)) drop = "rate-limit";
+  if (!drop && repeats.over(fingerprint(payload))) drop = "duplicate";
+  if (!drop && turnstileOn()) {
+    const secret = process.env.TURNSTILE_SECRET_KEY as string;
+    if ((await verifyTurnstile(turnstileToken, ip, secret)) === "fail") drop = "turnstile";
+  }
+  if (drop) {
+    await logDrop(drop, payload, ip, page);
+    return thankYou();
+  }
 
   const webhook = (site as Record<string, unknown>).leadWebhook as string | null | undefined;
   if (!webhook || String(webhook).includes("TODO")) {
@@ -28,7 +119,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const page = request.headers.get("referer") ?? "";
   const { summary, summary_html } = buildSummary(payload, page || payload.page || "", new Date().toISOString());
 
   const res = await fetch(webhook, {
@@ -40,5 +130,5 @@ export async function POST(request: Request) {
   if (!res.ok) {
     return NextResponse.json({ ok: false, error: `Webhook responded ${res.status}` }, { status: 502 });
   }
-  return NextResponse.redirect(new URL("/thank-you/", request.url), 303);
+  return thankYou();
 }
