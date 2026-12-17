@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { site } from "@/lib/site.config";
 import { buildSummary, trimFields, validateLead, type LeadFields } from "@/lib/lead";
 import { checkSpam, fingerprint, RecentTracker, tooFast } from "@/lib/spam";
+import { emailBlockedSubmission } from "@/lib/spam-alert";
 
 // Every form on the site posts here; this forwards to the GHL inbound webhook.
 // /service-page collects the webhook up front and writes it into site.config.ts
@@ -58,6 +59,7 @@ async function logDrop(reason: string, f: LeadFields, ip: string, page: string) 
     at: new Date().toISOString(),
   };
   console.warn("[lead-dropped]", JSON.stringify(entry));
+  await emailBlockedSubmission("provoseopros.com", reason, entry);
   const hook = process.env.SPAM_LOG_WEBHOOK_URL;
   if (!hook) return;
   try {
