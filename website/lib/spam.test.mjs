@@ -51,6 +51,7 @@ const REAL = {
   "asks about services": "Do you offer SEO services for dentists? We need an affordable plan. Our website is slow.",
   "asks for a quote": "Can I get a quote for a website redesign and Google Business Profile management?",
   "has one link": "Here is our current site https://patsplumbing.com - it gets no leads. Can you help?",
+  "wants 5 star reviews": "We want more 5 star reviews on Google and more positive reviews overall. Please contact me at 801-555-0100.",
   "bad reviews": "We got a couple of negative reviews last month and calls dropped. How do we recover?",
   "french canadian": "Bonjour, nous avons une entreprise de plomberie à Montréal et nous cherchons de l'aide pour le référencement local.",
   "social": "We need someone to manage our Facebook and Instagram. We have about 400 followers and want more local customers.",

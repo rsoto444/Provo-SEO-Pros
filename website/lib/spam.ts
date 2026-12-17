@@ -44,7 +44,7 @@ const SIGNALS: Array<{ name: string; points: number; re: RegExp }> = [
     // Things nobody books a Growth Audit to say.
     name: "junk-offer",
     points: 2,
-    re: /\bremove\s+(the\s+|your\s+|any\s+)?negative\s+(reviews?|comments?)\b|\b(followers|likes|subscribers|views)\s*(and|&|,|\/)\s*(followers|likes|subscribers|views)\b|\bguest\s+post(s|ing)?\b|\bsponsored\s+(post|article)s?\b|\blink\s+insertions?\b|\b(buy|sell|selling|paid)\s+(backlinks?|reviews?|followers|traffic)\b|\b(positive|5[\s-]?star|genuine|real)\s+(and\s+\w+\s+)?reviews\b|\bcrypto(currency)?\b|\bcasino\b|\bloans?\s+(up\s+to|approved)\b/i,
+    re: /\bremove\s+(the\s+|your\s+|any\s+)?negative\s+(reviews?|comments?)\b|\b(followers|likes|subscribers|views)\s*(and|&|,|\/)\s*(followers|likes|subscribers|views)\b|\bguest\s+post(s|ing)?\b|\bsponsored\s+(post|article)s?\b|\blink\s+insertions?\b|\b(buy|sell|selling|paid)\s+(backlinks?|reviews?|followers|traffic)\b|\bcrypto(currency)?\b|\bcasino\b|\bloans?\s+(up\s+to|approved)\b/i,
   },
   {
     name: "price-talk",
@@ -76,7 +76,7 @@ function foreignPhone(phone: string): boolean {
   return /^(\+|00)/.test(p) && !/^(\+|00)1\d{10}$/.test(p);
 }
 
-export function checkSpam(f: LeadFields): SpamVerdict {
+export function checkSpam(f: LeadFields, threshold: number = SPAM_THRESHOLD): SpamVerdict {
   const message = f.message ?? "";
   const text = [f.name, f.business, message].filter(Boolean).join("\n");
 
@@ -104,7 +104,7 @@ export function checkSpam(f: LeadFields): SpamVerdict {
   // Mostly written in a non-Latin script: the site serves the US and Canada in English.
   if (nonLatinShare(message) > 0.5) add("non-latin", 3);
 
-  if (score >= SPAM_THRESHOLD) return { spam: true, reason: hits.join("+"), score };
+  if (score >= threshold) return { spam: true, reason: hits.join("+"), score };
   return { spam: false, score };
 }
 
