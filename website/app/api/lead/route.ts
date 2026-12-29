@@ -26,6 +26,21 @@ function clientIp(request: Request): string {
   return (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
 }
 
+// Cookie names the form that just delivered a lead. The thank-you page reads it,
+// fires generate_lead once, then deletes it. Dropped spam still redirects to
+// /thank-you/ with no cookie, so those visits are not counted as leads.
+const LEAD_COOKIE = "psp_lead";
+
+function leadFormName(raw: string | undefined): string {
+  const cleaned = (raw ?? "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+  return cleaned || "growth_audit";
+}
+
+function requestIsHttps(request: Request): boolean {
+  const forwarded = (request.headers.get("x-forwarded-proto") ?? "").split(",")[0].trim();
+  return forwarded === "https" || new URL(request.url).protocol === "https:";
+}
+
 /** "unavailable" (Cloudflare did not answer) lets the lead through: an outage must never cost a lead. */
 async function verifyTurnstile(token: string, ip: string, secret: string): Promise<"ok" | "fail" | "unavailable"> {
   if (!token) return "fail";
@@ -78,6 +93,19 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const payload = trimFields(Object.fromEntries(form.entries()));
   const thankYou = () => NextResponse.redirect(new URL("/thank-you/", request.url), 303);
+  const thankYouLead = (formName: string) => {
+    const res = thankYou();
+    res.cookies.set({
+      name: LEAD_COOKIE,
+      value: formName,
+      path: "/",
+      maxAge: 300,
+      sameSite: "lax",
+      secure: requestIsHttps(request),
+      httpOnly: false,
+    });
+    return res;
+  };
   const page = request.headers.get("referer") ?? "";
   const ip = clientIp(request);
 
@@ -132,5 +160,5 @@ export async function POST(request: Request) {
   if (!res.ok) {
     return NextResponse.json({ ok: false, error: `Webhook responded ${res.status}` }, { status: 502 });
   }
-  return thankYou();
+  return thankYouLead(leadFormName(payload.form));
 }
