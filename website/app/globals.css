@@ -132,3 +132,49 @@
 .wpx .wpx-tier .wpx-price { font: var(--weight-bold) 22px/1.25 var(--font-core); color: var(--text-strong); margin: 4px 0 12px; }
 .wpx .wpx-tier a:last-child { margin-top: auto; padding-top: 8px; font-weight: 700; }
 .wpx .wpx-tier p.wp-step { align-self: flex-start; }
+
+/* Provo SEO Pros logo */
+.psp-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  max-width: 100%;
+  text-decoration: none;
+}
+.psp-brand img {
+  display: block;
+  width: 208px;
+  height: auto;
+  max-width: 100%;
+}
+.psp-brand-footer {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  justify-self: start;
+  box-sizing: border-box;
+}
+.psp-brand-footer img {
+  width: 240px;
+}
+@media (max-width: 760px) {
+  .psp-brand:not(.psp-brand-footer) img {
+    width: 176px;
+  }
+  .psp-brand-footer img {
+    width: 220px;
+  }
+}
+@media (max-width: 380px) {
+  .psp-brand:not(.psp-brand-footer) img {
+    width: 150px;
+  }
+}
+
+/* Keep the shared header from touching its top edge on smaller screens. */
+@media (max-width: 760px) {
+  header:has(> div > .psp-brand) > div:not(.gw-container):not(.psp-mobile-row) {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
