@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import ChatWidget from "./_components/ChatWidget";
+import UsabilityFixes from "./_components/UsabilityFixes";
 import JsonLd from "./_components/JsonLd";
 import { businessSchema, founderSchema } from "@/lib/seo";
 import "./globals.css";
+import "./usability.css";
 import { site } from "@/lib/site.config";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -46,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.ga4Id}');`,
           }}
         />
-        {/* SGS rank tracker: page views only (path, referrer, screen width), no cookies. */}
+        {/* Visitor counter: page views only (path, referrer, screen width), no cookies. */}
         <script defer src="https://sgs-rank-tracker.vercel.app/t.js" data-site="pJIfktIvmuCS"></script>
       </head>
       <body>
@@ -56,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`} strategy="afterInteractive" />
         {/* GoHighLevel chat widget: the only SMS opt-in (A2P). Not on /thank-you/. */}
         <ChatWidget />
+        <UsabilityFixes />
         {/* Vercel Web Analytics: visitor counts, no cookies. */}
         <Analytics />
       </body>

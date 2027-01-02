@@ -29,14 +29,14 @@ const checks = [
 ];
 
 const steps = [
-  { n: "1", t: "Send your details", d: "Your name, email, business and website. No logins or passwords needed." },
+  { n: "1", t: "Send your details", d: "Enter your name, email, phone, business, website, city, and what you need help with. No logins or passwords needed." },
   { n: "2", t: "Rich reviews it personally", d: "Rich Soto, founder of Provo SEO Pros, does every audit himself." },
   { n: "3", t: "You get a written report", d: "Emailed to you, with your top fixes first. Yours to keep and use however you like." },
 ];
 
 const faqs = [
   { q: "Is the audit really free?", a: "Yes. There is no cost, and you don't have to buy anything or book a call to get your report." },
-  { q: "What do I need to give you?", a: "Just your name, email, business name and website. The audit starts from what's publicly visible, so no logins or passwords are needed." },
+  { q: "What do I need to give you?", a: "Enter your name, email, phone, business, website, city, and what you need help with. The audit starts from what's publicly visible, so no logins or passwords are needed." },
   { q: "Who does the audit?", a: "Rich Soto, who has done SEO for local businesses since 2001. It is not an automated tool report." },
   { q: "What happens after I get the report?", a: "Nothing, unless you want it to. If you'd like help with the fixes, we can talk. If not, the report is still yours to use on your own." },
 ];
@@ -131,7 +131,7 @@ export default function Page() {
               </div>
             </div>
             <figure style={{ ...card, margin: 0 }}>
-              <p aria-label="5 out of 5 stars" style={{ color: "#f5a623", margin: "0 0 8px", letterSpacing: 2 }}>★★★★★</p>
+              <p style={{ margin: "0 0 8px" }}><span aria-hidden="true" style={{ color: "#2272E0", letterSpacing: 2 }}>★★★★★</span> <span style={{ color: "#3F3F3C", font: "var(--type-body-sm, 400 14px/1.45 var(--font-core))" }}>5 out of 5 stars</span></p>
               <blockquote style={{ margin: 0, font: "var(--type-body-lg)", color: "var(--text-strong)" }}>
                 Rich is awesome! He is an expert in his field and I can&apos;t recommend him enough! Thank you!
               </blockquote>
