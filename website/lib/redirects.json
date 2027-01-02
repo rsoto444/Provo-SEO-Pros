@@ -1,5 +1,9 @@
 [
  {
+  "source": "/service/ai-seo/",
+  "destination": "/service/seo-ai-search-optimization/"
+ },
+ {
   "source": "/service/",
   "destination": "/services/"
  },

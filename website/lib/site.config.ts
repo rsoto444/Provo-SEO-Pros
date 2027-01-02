@@ -44,7 +44,7 @@ export const site = {
   // Titles max 25 characters, each description line max 35.
   // Full pages that are not one of the cards above - listed at the bottom of /services/.
   moreServices: [
-    { name: "AI SEO Services", href: "/service/ai-seo/" },
+    { name: "AI SEO Services", href: "/service/seo-ai-search-optimization/#ai-seo-readiness" },
     { name: "Technical SEO & Site Speed Optimization", href: "/service/technical-optimization-site-speed-utah/" },
     { name: "Missed Call Text Back for Med Spas", href: "/service/missed-call-text-back-med-spas/" },
     { name: "Local Visibility Blueprint™", href: "/local-visibility-blueprint/" },
