@@ -29,14 +29,14 @@ const checks = [
 ];
 
 const steps = [
-  { n: "1", t: "Send your details", d: "Enter your name, email, phone, business, website, city, and what you need help with. No logins or passwords needed." },
+  { n: "1", t: "Send your details", d: "Your name, email, business and website. Phone, city, and a description are optional. No logins or passwords needed." },
   { n: "2", t: "Rich reviews it personally", d: "Rich Soto, founder of Provo SEO Pros, does every audit himself." },
   { n: "3", t: "You get a written report", d: "Emailed to you, with your top fixes first. Yours to keep and use however you like." },
 ];
 
 const faqs = [
   { q: "Is the audit really free?", a: "Yes. There is no cost, and you don't have to buy anything or book a call to get your report." },
-  { q: "What do I need to give you?", a: "Enter your name, email, phone, business, website, city, and what you need help with. The audit starts from what's publicly visible, so no logins or passwords are needed." },
+  { q: "What do I need to give you?", a: "Your name, email, business and website. Phone, city, and a description are optional. The audit starts from what's publicly visible, so no logins or passwords are needed." },
   { q: "Who does the audit?", a: "Rich Soto, who has done SEO for local businesses since 2001. It is not an automated tool report." },
   { q: "What happens after I get the report?", a: "Nothing, unless you want it to. If you'd like help with the fixes, we can talk. If not, the report is still yours to use on your own." },
 ];
@@ -48,7 +48,7 @@ export default function Page() {
         breadcrumbSchema([{ name: "Free Written SEO Audit", path: PATH }]),
         serviceSchema("Free Written SEO Audit", DESC, PATH),
       ]} />
-      <SiteNav />
+      <SiteNav writtenAudit />
       <main style={{ fontFamily: "var(--font-core, system-ui)" }}>
         {/* Hero + form */}
         <section style={{ background: "var(--surface-brand)", color: "var(--white)", padding: "64px 0 72px" }}>
@@ -70,12 +70,12 @@ export default function Page() {
               <h2 style={{ font: "var(--type-h3)", color: "var(--text-strong)", margin: 0 }}>Request your free audit</h2>
               <label style={lab}>Your name *<input name="name" required autoComplete="name" placeholder="Your name" style={field} /></label>
               <label style={lab}>Email *<input type="email" name="email" required autoComplete="email" placeholder="Where we send your report" style={field} /></label>
-              <label style={lab}>Phone *<input type="tel" name="phone" required minLength={10} autoComplete="tel" placeholder="Best number to reach you" style={field} /></label>
-              <p style={{ font: "var(--type-caption)", color: "var(--text-muted)", margin: "-8px 0 0" }}>We use this number to reach you about your request.</p>
+              <label style={lab}>Phone (optional)<input type="tel" name="phone" minLength={10} autoComplete="tel" placeholder="Best number to reach you" style={field} /></label>
+              <p style={{ font: "var(--type-caption)", color: "var(--text-muted)", margin: "-8px 0 0" }}>If you leave a number, we may use it to reach you about your request.</p>
               <label style={lab}>Business name *<input name="business" required autoComplete="organization" placeholder="Your business name" style={field} /></label>
               <label style={lab}>Your website *<input type="text" inputMode="url" name="website" required autoComplete="url" placeholder="Your website address" style={field} /></label>
-              <label style={lab}>City *<input name="city" required autoComplete="address-level2" placeholder="Where you do business" style={field} /></label>
-              <label style={lab}>Tell us a little about what you need *<textarea name="message" rows={3} required minLength={10} placeholder="A sentence or two is plenty." style={field} /></label>
+              <label style={lab}>City (optional)<input name="city" autoComplete="address-level2" placeholder="Where you do business" style={field} /></label>
+              <label style={lab}>Tell us a little about what you need (optional)<textarea name="message" rows={3} minLength={10} placeholder="A sentence or two is plenty." style={field} /></label>
         <button type="submit" style={{ minHeight: "var(--control-h, 44px)", borderRadius: "var(--radius-control, 999px)", border: 0, background: "var(--text-strong)", color: "var(--white)", font: "var(--type-button)", cursor: "pointer" }}>
                 Send me my free audit
               </button>

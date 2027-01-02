@@ -62,7 +62,7 @@ export default function UsabilityFixes() {
       });
     };
 
-    // Explain what each existing Growth Audit button does next, without changing its destination.
+    // Explain that each Growth Audit button opens the booking calendar.
     const addNextSteps = () => {
       const main = document.querySelector("main");
       if (!main) return;
@@ -72,10 +72,8 @@ export default function UsabilityFixes() {
         if (!/^Book a free (Growth )?Audit$/i.test(text)) return;
         const url = new URL(a.href, window.location.href);
         let note = "";
-        if (url.hostname.endsWith("leadconnectorhq.com") || url.pathname.replace(/\/$/, "") === "/book-a-growth-audit") {
+        if (url.hostname === "crm.provoseopros.com" || url.hostname.endsWith("leadconnectorhq.com")) {
           note = "Pick a time on the calendar.";
-        } else if (url.origin === window.location.origin && (url.pathname.replace(/\/$/, "") === "/contact" || url.pathname.replace(/\/$/, "") === "/quote")) {
-          note = "Send a request and we'll contact you within one business day.";
         }
         if (!note) return;
         const span = document.createElement("span");

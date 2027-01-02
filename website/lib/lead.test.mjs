@@ -20,14 +20,14 @@ test("complete lead passes", () => {
 
 for (const k of ["name", "email", "phone", "business", "website", "service", "message"]) {
   test(`missing ${k} fails`, () => {
-    const f = good();
+    const f = { ...good(), form: "book-a-growth-audit" };
     delete f[k];
     const r = validateLead(f);
     assert.equal(r.ok, false);
     assert.equal(r.reason, k);
   });
   test(`blank ${k} fails after trim`, () => {
-    const f = trimFields({ ...good(), [k]: "   " });
+    const f = trimFields({ ...good(), form: "book-a-growth-audit", [k]: "   " });
     assert.equal(validateLead(f).ok, false);
   });
 }
@@ -60,4 +60,17 @@ test("summary_html escapes HTML and joins with <br>", () => {
   assert.ok(summary_html.includes("&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;hi&quot;"));
   assert.ok(summary_html.includes("<br>"));
   assert.equal(summary_html.split("<br>").length, 10);
+});
+
+test("contact form accepts a lead without phone, website, or message", () => {
+  const f = trimFields({ ...good(), phone: "", website: "", message: "" });
+  assert.deepEqual(validateLead(f), { ok: true });
+});
+
+test("written audit requires only name, email, business, and website", () => {
+  const f = trimFields({ ...good(), form: "free-seo-audit", phone: "", city: "", message: "" });
+  assert.deepEqual(validateLead(f), { ok: true });
+  for (const k of ["name", "email", "business", "website"]) {
+    assert.equal(validateLead({ ...f, [k]: "" }).ok, false);
+  }
 });

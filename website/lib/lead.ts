@@ -20,12 +20,16 @@ export function validateLead(f: LeadFields): LeadCheck {
   if (f.fax_number_2) return { ok: false, reason: "honeypot" };
   if (!f.name) return { ok: false, reason: "name" };
   if (!EMAIL_RE.test(f.email ?? "")) return { ok: false, reason: "email" };
-  if ((f.phone ?? "").replace(/\D/g, "").length < 10) return { ok: false, reason: "phone" };
+  const writtenAudit = f.form === "free-seo-audit";
+  const contact = f.form === "contact-growth-audit";
+  if (f.phone || !(writtenAudit || contact)) {
+    if ((f.phone ?? "").replace(/\D/g, "").length < 10) return { ok: false, reason: "phone" };
+  }
   if (!f.business) return { ok: false, reason: "business" };
-  if (!f.website) return { ok: false, reason: "website" };
+  if (!f.website && !contact) return { ok: false, reason: "website" };
   if (!f.service) return { ok: false, reason: "service" };
   // The browser asks for 10 characters; the server only drops an empty one, so a real lead is never lost over spacing.
-  if (!f.message) return { ok: false, reason: "message" };
+  if (!f.message && !(writtenAudit || contact)) return { ok: false, reason: "message" };
   return { ok: true };
 }
 
