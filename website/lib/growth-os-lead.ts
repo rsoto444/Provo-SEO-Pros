@@ -59,13 +59,18 @@ export function growthOsBody(f: LeadFields, referer: string, elapsed: string | u
   };
 }
 
-/** True only when Growth OS confirms it saved the lead. Never falls back to another destination. */
+export type GrowthOsResult = "accepted" | "possible_spam" | "unconfirmed" | false;
+
+/** The saved result from Growth OS. Never falls back to another destination. */
 export async function deliverToGrowthOs(
   body: ReturnType<typeof growthOsBody>,
   userAgent: string | null,
-): Promise<boolean> {
+): Promise<GrowthOsResult> {
   try {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      "X-Lead-Status": "1",
+    };
     if (userAgent) headers["User-Agent"] = userAgent;
     const res = await fetch(ENDPOINT, {
       method: "POST",
@@ -83,12 +88,16 @@ export async function deliverToGrowthOs(
     if (!data || typeof data !== "object" || Array.isArray(data)) return false;
     const d = data as Record<string, unknown>;
     if (d.ok !== true || d.error || d.errors) return false;
-    // Newer Growth OS responses include the saved submission. Never count a submission marked as spam.
-    if (d.status !== undefined || d.submission_id !== undefined) {
-      return d.status === "accepted" && typeof d.submission_id === "string" && d.submission_id.length > 0;
+    if (d.status === "possible_spam") return "possible_spam";
+    if (d.status === "accepted" && typeof d.submission_id === "string" && d.submission_id.length > 0) {
+      return "accepted";
     }
-    // The original endpoint returns { ok: true } only after its database transaction has saved the submission.
-    return true;
+    // If Growth OS is rolled back to its older response, the lead is saved. Keep it without counting it.
+    if (d.status === undefined && d.submission_id === undefined) {
+      console.error("[lead-growth-os] Saved without a status; lead event not sent");
+      return "unconfirmed";
+    }
+    return false;
   } catch (e) {
     console.error("[lead-growth-os] Delivery failed", e instanceof Error ? e.name : "unknown");
     return false;

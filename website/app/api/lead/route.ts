@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { sendGa4Lead } from "@/lib/ga4-lead";
 import { site } from "@/lib/site.config";
 import { buildSummary, trimFields, validateLead, type LeadFields } from "@/lib/lead";
 import { checkSpam, fingerprint, RecentTracker, tooFast } from "@/lib/spam";
@@ -31,19 +32,9 @@ function clientIp(request: Request): string {
   return (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
 }
 
-// Cookie names the form that just delivered a lead. The thank-you page reads it,
-// fires generate_lead once, then deletes it. Dropped spam still redirects to
-// /thank-you/ with no cookie, so those visits are not counted as leads.
-const LEAD_COOKIE = "psp_lead";
-
 function leadFormName(raw: string | undefined): string {
   const cleaned = (raw ?? "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
   return cleaned || "growth_audit";
-}
-
-function requestIsHttps(request: Request): boolean {
-  const forwarded = (request.headers.get("x-forwarded-proto") ?? "").split(",")[0].trim();
-  return forwarded === "https" || new URL(request.url).protocol === "https:";
 }
 
 /** "unavailable" (Cloudflare did not answer) lets the lead through: an outage must never cost a lead. */
@@ -98,19 +89,6 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const payload = trimFields(Object.fromEntries(form.entries()));
   const thankYou = () => NextResponse.redirect(new URL("/thank-you/", request.url), 303);
-  const thankYouLead = (formName: string) => {
-    const res = thankYou();
-    res.cookies.set({
-      name: LEAD_COOKIE,
-      value: formName,
-      path: "/",
-      maxAge: 300,
-      sameSite: "lax",
-      secure: requestIsHttps(request),
-      httpOnly: false,
-    });
-    return res;
-  };
   const page = request.headers.get("referer") ?? "";
   const ip = clientIp(request);
 
@@ -151,20 +129,11 @@ export async function POST(request: Request) {
     const failure = () => {
       // Allow the visitor to retry the same message after a delivery failure.
       repeats.forget(fingerprint(payload));
-      const res = new NextResponse(
+      return new NextResponse(
         `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Your request was not sent | Provo SEO Pros</title></head><body style="font-family:Arial,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1.25rem;line-height:1.5"><h1>We couldn't send your request</h1><p>Sorry, something went wrong and we couldn't confirm that we received your request. Please go back and try again, or email <a href="mailto:contact@provoseopros.com">contact@provoseopros.com</a>.</p><p><a href="/contact/">Return to the contact page</a></p></body></html>`,
         { status: 502, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
       );
-      res.cookies.set({
-        name: LEAD_COOKIE,
-        value: "",
-        path: "/",
-        maxAge: 0,
-        sameSite: "lax",
-        secure: requestIsHttps(request),
-        httpOnly: false,
-      });
-      return res;
+
     };
     if (destination !== "growth-os") return failure();
     const { summary } = buildSummary(payload, page || payload.page || "", new Date().toISOString());
@@ -173,7 +142,12 @@ export async function POST(request: Request) {
       request.headers.get("user-agent"),
     );
     if (!delivered) return failure();
-    return thankYouLead(leadFormName(payload.form));
+    if (delivered === "accepted") {
+      const formName = leadFormName(payload.form);
+      after(() => sendGa4Lead(request, formName));
+    }
+    // Possible spam gets the same thank-you page as spam dropped above, without a lead event.
+    return thankYou();
   }
 
   const webhook = (site as Record<string, unknown>).leadWebhook as string | null | undefined;
@@ -195,5 +169,5 @@ export async function POST(request: Request) {
   if (!res.ok) {
     return NextResponse.json({ ok: false, error: `Webhook responded ${res.status}` }, { status: 502 });
   }
-  return thankYouLead(leadFormName(payload.form));
+  return thankYou();
 }
