@@ -1,0 +1,676 @@
+{
+  "/free-seo-audit/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is the audit really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. There is no cost, and you don't have to buy anything or book a call to get your report."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do I need to give you?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your name, email, business and website. Phone, city, and a description are optional. The audit starts from what's publicly visible, so no logins or passwords are needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who does the audit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rich Soto, who has done SEO for local businesses since 2001. It is not an automated tool report."
+        }
+      }
+    ]
+  },
+  "/services/local-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does local SEO cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Local Visibility Starter is from $900 a month plus a $500 one-time setup. Ongoing plans have a 6-month minimum, then run month to month with 30 days' notice. The exact scope and price are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does local SEO take to work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on where you're starting from. The setup work is done early, and your visibility builds over several months. We don't promise rankings, traffic or leads by a certain date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an office to show up on Google Maps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Businesses that travel to their customers can show up on Maps too, as long as the Google Business Profile is set up with the right service area. That setup is part of the plan."
+        }
+      }
+    ]
+  },
+  "/services/roofing-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does roofing SEO cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our Local Visibility Starter plan is from $900 a month plus a $500 one-time setup. Ongoing plans have a 6-month minimum, then run month to month with 30 days' notice. The exact scope and price are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast will roofing SEO get me leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on where you're starting from and how competitive your area is. The setup work is done early, and your visibility builds over several months. We don't promise rankings, calls or leads by a certain date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an office to show up on Google Maps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Businesses that travel to their customers can show up on Maps too, as long as the Google Business Profile is set up with the right service area. That setup is part of the plan."
+        }
+      }
+    ]
+  },
+  "/services/hvac-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does HVAC SEO cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our Local Visibility Starter plan is from $900 a month plus a $500 one-time setup. Ongoing plans have a 6-month minimum, then run month to month with 30 days' notice. The exact scope and price are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast will HVAC SEO get me leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on where you're starting from and how competitive your area is. The setup work is done early, and your visibility builds over several months. We don't promise rankings, calls or leads by a certain date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an office to show up on Google Maps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Businesses that travel to their customers can show up on Maps too, as long as the Google Business Profile is set up with the right service area. That setup is part of the plan."
+        }
+      }
+    ]
+  },
+  "/services/plumbing-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does plumber SEO cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our Local Visibility Starter plan is from $900 a month plus a $500 one-time setup. Ongoing plans have a 6-month minimum, then run month to month with 30 days' notice. The exact scope and price are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast will plumber SEO get me leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on where you're starting from and how competitive your area is. The setup work is done early, and your visibility builds over several months. We don't promise rankings, calls or leads by a certain date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an office to show up on Google Maps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Businesses that travel to their customers can show up on Maps too, as long as the Google Business Profile is set up with the right service area. That setup is part of the plan."
+        }
+      }
+    ]
+  },
+  "/services/contractor-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does contractor SEO cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our Local Visibility Starter plan is from $900 a month plus a $500 one-time setup. Ongoing plans have a 6-month minimum, then run month to month with 30 days' notice. The exact scope and price are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast will contractor SEO get me leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on where you're starting from and how competitive your area is. The setup work is done early, and your visibility builds over several months. We don't promise rankings, calls or leads by a certain date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an office to show up on Google Maps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Businesses that travel to their customers can show up on Maps too, as long as the Google Business Profile is set up with the right service area. That setup is part of the plan."
+        }
+      }
+    ]
+  },
+  "/services/web-design-for-contractors/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a contractor website cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "From $3,500, paid up front, plus hosting and maintenance from $99 a month after launch. The exact scope and price are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to build?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most contractor websites take 1 to 4 weeks from signed agreement to launch. A bigger site, or waiting on photos, details or approvals, can take longer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns the website and the domain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You own your domain name. We host the website and keep it maintained for the monthly fee."
+        }
+      }
+    ]
+  },
+  "/service/website-design-conversion-optimization/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do we need a full website redesign?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not always. A focused conversion improvement, service-page buildout, landing-page campaign, technical correction, or content and CTA update may be the simplest correction. Provo SEO Pros reviews the current condition before recommending a rebuild."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the website be built for SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Approved website work considers service intent, local relevance, page hierarchy, headings, internal links, metadata, crawlability, mobile usability, accessibility, speed, conversion paths, and other relevant SEO fundamentals. SEO performance itself cannot be guaranteed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What platform do you use for website projects?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Provo SEO Pros generally prefers maintainable WordPress builds using approved tools such as Kadence or Astra, Rank Math, Fluent Forms, analytics, call or form tracking, and minimal custom code. The final stack is confirmed based on the approved project scope."
+        }
+      }
+    ]
+  },
+  "/service/social-media-management/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is social media management?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Social media management is the process of planning, creating, publishing, and improving social content that supports visibility, trust, demand, offers, website traffic, and lead generation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does social media help local businesses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Social media helps local businesses stay visible, answer buyer questions, build trust, show proof, promote offers, support retargeting, and guide prospects toward calls, forms, bookings, or website visits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What kind of content should local businesses post?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Local businesses should post service education, FAQs, reviews, testimonials, proof, process content, behind-the-scenes content, offers, seasonal tips, buyer questions, and clear next steps."
+        }
+      }
+    ]
+  },
+  "/service/ppc-advertising-management/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is PPC advertising management?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PPC advertising management is the process of planning, launching, tracking, and optimizing paid ad campaigns across platforms like Google Ads and Meta Ads. The goal is to generate qualified leads, not just clicks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What platforms do you manage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PPC management can include Google Ads, paid search, local campaigns, Meta Ads, Facebook Ads, Instagram Ads, retargeting, landing pages, and conversion tracking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are my ads getting clicks but not leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ads may get clicks but not leads because targeting is weak, the offer is unclear, the landing page does not build trust, the CTA is hard to find, tracking is incomplete, or follow-up is too slow."
+        }
+      }
+    ]
+  },
+  "/service/technical-optimization-site-speed-utah/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is technical SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Technical SEO is the process of improving the website foundation so search engines can crawl, understand, index, and evaluate the site more effectively. It includes speed, mobile usability, crawl health, redirects, sitemaps, schema opportunities, and site structure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my website slow?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A website may be slow because of large images, bloated plugins, unused scripts, weak caching, slow hosting, render-blocking resources, heavy page builders, unoptimized fonts, or poor mobile performance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are Core Web Vitals?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Core Web Vitals are page experience signals related to how quickly content loads, how stable the layout is, and how responsive the page feels to users. They are useful for identifying technical and UX friction."
+        }
+      }
+    ]
+  },
+  "/service/missed-call-text-back-med-spas/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is missed-call text-back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Missed-call text-back is an automation that sends an SMS message when a call is missed. It helps the caller get a fast response and gives your team a chance to recover the lead before they contact another provider."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is missed-call text-back useful for med spas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Med spa callers are often asking about consultations, treatments, pricing, availability, or booking. If the call is missed, a fast text response can keep the conversation alive and guide the prospect to the next step."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can the text include a booking link?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The missed-call text can include a booking link, consultation link, contact page link, treatment page link, or simple reply prompt depending on your med spa’s workflow."
+        }
+      }
+    ]
+  },
+  "/service/ai-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is AI SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI SEO is the process of making your business easier for modern search systems and AI-driven search experiences to understand. It focuses on entity clarity, semantic content, schema opportunities, FAQs, direct answers, topical authority, and structured page relationships."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AI SEO replace traditional SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AI SEO does not replace traditional SEO. It builds on the same foundation by adding clearer structure, better context, answer-ready content, entity optimization, and semantic relationships."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does AI SEO matter for local businesses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI SEO matters because local buyers increasingly ask detailed questions and compare businesses through search experiences that rely on clear information, structured answers, reviews, local relevance, and topical authority."
+        }
+      }
+    ]
+  },
+  "/service/growth-engine/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Growth Engine System?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Growth Engine System is Provo SEO Pros’ connected marketing approach for service businesses. It combines approved visibility, conversion, acquisition, reputation, and measurement work so local SEO, websites, Google Business Profile, campaigns, proof, and lead-capture paths can support one another."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this just an SEO package?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SEO may be one component, but the Growth Engine also addresses website conversion, Google Business Profile management, reputation support, campaign execution, tracking inputs, and the marketing journey from search through inquiry."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do we need every component?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The appropriate scope depends on your starting condition and goals. Some businesses need a local visibility foundation first, while others need a website conversion rebuild, focused implementation, or ongoing managed marketing execution."
+        }
+      }
+    ]
+  },
+  "/service/seo-ai-search-optimization/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is AI search optimization?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI search optimization is the practice of making a business website easier for AI-assisted search systems to understand, summarize, and reference. It supports traditional SEO through clear service explanations, structured information, FAQs, entity consistency, useful content, proof, page hierarchy, technical foundations, and relevant schema opportunities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AI search optimization different from SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is related to SEO, not a replacement for it. Strong technical SEO, clear pages, relevant service information, useful content, local relevance, credibility, and conversion paths remain important. AI-search work extends those principles to systems that generate answers and summaries."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does SEO take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The timeline depends on your website condition, service market, competition, current authority, number of locations, quality of assets, speed of approvals, technical needs, and the scope of work. Provo SEO Pros does not promise ranking or traffic timelines."
+        }
+      }
+    ]
+  },
+  "/service/google-business-profile-management/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Google Business Profile management?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Google Business Profile management is the ongoing process of reviewing, improving, and maintaining the business information, categories, services, updates, photos, reviews, links, conversion paths, and local-search relevance of a company’s Google listing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a Google Business Profile help us show up in local search?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A complete, accurate, relevant, and well-maintained profile can support local visibility. It is one part of a broader local search system that also includes your website, service pages, reviews, citations, business information, competition, location, and searcher intent."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you guarantee Google Maps rankings or leads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Provo SEO Pros does not guarantee Maps rankings, calls, leads, appointments, revenue, ROI, cost per lead, or market dominance. We focus on approved profile, local SEO, conversion, trust, reputation, and measurement improvements within the scope of the engagement."
+        }
+      }
+    ]
+  },
+  "/service/crm-automation/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is CRM automation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CRM automation is the use of workflows, reminders, notifications, SMS messages, emails, pipeline stages, and lead tracking to help businesses respond faster and follow up more consistently."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is missed-call text-back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Missed-call text-back automatically sends a text message when a business misses a call. This helps the prospect know the business received their call and gives them an easy way to reply, book, or continue the conversation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does follow-up speed matter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Follow-up speed matters because many prospects contact more than one business. Faster response can improve the chance that the lead turns into a conversation, appointment, quote request, or booked opportunity."
+        }
+      }
+    ]
+  },
+  "/local-visibility-blueprint/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is the Local Visibility Blueprint™ an SEO audit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It includes SEO and local-search review, but it is broader than a basic SEO audit. It also examines website conversion, service-page clarity, calls to action, trust signals, reputation assets, lead capture, and measurement inputs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will Provo SEO Pros implement the recommendations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We can propose implementation after the Blueprint is complete, but the Blueprint itself does not obligate you to additional work. Any implementation must be separately scoped, approved, and scheduled."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you guarantee rankings, leads, or revenue?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Search visibility, traffic, lead volume, appointment volume, revenue, return on investment, and cost per lead depend on many variables outside a single marketing engagement. We focus on evidence-based improvements to visibility, conversion support, and measurement."
+        }
+      }
+    ]
+  },
+  "/local-authority-guided-implementation/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do we need to complete the Local Visibility Blueprint™ first?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually, yes. The Blueprint helps establish the evidence, priorities, dependencies, and implementation sequence. In some cases, Provo SEO Pros may combine discovery with guided implementation when the starting condition and scope are clear enough."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does “done-with-you” mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Provo SEO Pros leads the approved marketing work while your team participates in approvals, service details, content feedback, proof assets, access, and decisions that require direct knowledge of the business."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will you rebuild our whole website?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A complete website rebuild may be recommended if the evidence supports it, but it is not automatically included. Website work is defined by the approved scope, deliverables, dependencies, timeline, and acceptance criteria."
+        }
+      }
+    ]
+  },
+  "/local-authority-managed-growth/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do we need to complete the Blueprint or Guided Implementation first?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually, the Local Visibility Blueprint™ or a comparable discovery process comes first because it establishes the starting condition, priorities, dependencies, and recommended scope. When the business condition is already well understood, a Managed Growth scope may begin with an approved discovery and foundation phase."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does done-for-you mean in this engagement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Provo SEO Pros leads the approved marketing execution. Your team still provides business knowledge, reviews proposed changes, supplies assets and approvals, confirms service details, and manages the business-side response to inquiries."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this include paid advertising spend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Advertising spend is paid directly to the relevant platform and is separate from management fees. Paid campaign setup, management, retargeting, creative, and landing-page work are included only when specifically approved in the scope."
+        }
+      }
+    ]
+  },
+  "/seo-vs-ai-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What Is Traditional SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SEO, or search engine optimization, is the process of improving your website so search engines can crawl it, understand it, rank it, and show it to people searching for your products or services."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Is AI SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI SEO is the process of making your business, content, services, and expertise easier for AI-driven search systems and answer engines to understand."
+        }
+      }
+    ]
+  },
+  "/how-much-does-seo-cost/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does local SEO cost per month?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most local SEO agencies charge between $500 and $3,000 a month. Our Local Visibility Starter plan starts at $900 a month plus a $500 setup. Scope and terms are confirmed in writing before any work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is cheap SEO worth it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Plans under $500 a month usually cover very little hands-on work. Before you sign, ask exactly what gets done each month, how results are reported, and who owns your website and Google Business Profile."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does SEO take to work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no fixed timeline, and nobody can promise one. Google says some changes might take effect in a few hours, others could take several months."
+        }
+      }
+    ]
+  },
+  "/provo-seo/": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much should I expect to pay for SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It varies a lot. Cost depends on the scope of work, how competitive your market is, the condition of your website and Google Business Profile, and whether you want a one-time project or ongoing monthly work. Ask exactly what is included, how long the commitment is, and how results will be reviewed. Be cautious of anyone who guarantees rankings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 80/20 rule for SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is an application of the Pareto principle: a small share of your efforts tends to produce most of your results. In practice that often means a few key pages, a well-kept Google Business Profile, and fixing major technical problems matter more than lots of small tweaks. The exact split is a rule of thumb, not a measured law."
+        }
+      }
+    ]
+  }
+}
