@@ -16,7 +16,7 @@ export default function Page() {
     <SiteNav />
     <main style={{ maxWidth: 820, margin: "0 auto", padding: "96px 24px", fontFamily: "var(--font-core, system-ui)" }}>
       <p style={label}>What it costs</p>
-      <h1 style={{ font: "var(--type-h1)", color: "var(--text-strong, #1a1a19)", margin: "10px 0 16px" }}>Pricing</h1>
+      <h1 style={{ font: "var(--type-h1)", color: "var(--text-strong, #1a1a19)", margin: "10px 0 16px" }}>Pricing</h1> <p style={{font: "var(--type-body, 16px/1.6 system-ui)", color: "var(--text-body, #3f3f3c)", margin: "12px 0 0"}}>This page lists the plans and prices for Provo SEO Pros.</p>
       <p style={body}>
         Starting prices for every service. Your exact scope, investment and deliverables are confirmed in writing
         before any work begins. Not sure what fits? Start with a free 30-minute Growth Audit call.
@@ -25,9 +25,9 @@ export default function Page() {
         <a href="https://crm.provoseopros.com/widget/bookings/rich-soto-calendar" style={{ display: "inline-block", padding: "12px 22px", borderRadius: "var(--radius-control, 999px)", background: "var(--surface-accent, #1a1a1a)", color: "var(--text-on-accent, #fff)", textDecoration: "none", font: "var(--type-button)" }}>Book a free Growth Audit</a>
       </p>
 
-      <div style={{ display: "grid", gap: 16, marginTop: 48 }}>
+      <ul style={{listStyle: "none", padding: 0,  display: "grid", gap: 16, marginTop: 48 }}>
         {site.services.map((s) => (
-          <section key={s.slug} style={{ background: "var(--surface-card, #fff)", border: "1px solid var(--line-hairline, #e3e2de)", borderRadius: "var(--radius-card, 14px)", padding: "24px" }}>
+          <li key={s.slug} style={{ background: "var(--surface-card, #fff)", border: "1px solid var(--line-hairline, #e3e2de)", borderRadius: "var(--radius-card, 14px)", padding: "24px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
               <h2 style={{ font: "var(--type-h3)", color: "var(--text-strong, #1a1a19)", margin: 0 }}>{s.name}</h2>
               <strong style={{ color: "var(--text-strong, #1a1a19)" }}>{s.price}</strong>
@@ -38,9 +38,9 @@ export default function Page() {
                 <a href={s.more.href} style={{ color: "var(--text-link, #0b62c9)" }}>{s.more.label} &rarr;</a>
               </p>
             ) : null}
-          </section>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <h2 style={{ font: "var(--type-h2)", color: "var(--text-strong, #1a1a19)", margin: "56px 0 12px" }}>Terms, in plain words</h2>
       <ul style={{ ...body, paddingLeft: 20, display: "grid", gap: 8 }}>

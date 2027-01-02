@@ -1,3 +1,4 @@
+import FaqSchema from "@/app/_components/FaqSchema";
 // Free written SEO audit - the landing page for the review + referral campaign
 // (owner, 25 September 2026). Separate from the 30-minute Growth Audit call.
 // The review ask happens AFTER delivery and is never a condition of the audit
@@ -43,7 +44,7 @@ const faqs = [
 
 export default function Page() {
   return (
-    <>
+    <><FaqSchema path="/free-seo-audit/" />
       <JsonLd data={[
         breadcrumbSchema([{ name: "Free Written SEO Audit", path: PATH }]),
         serviceSchema("Free Written SEO Audit", DESC, PATH),

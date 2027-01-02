@@ -1,3 +1,5 @@
+import FaqSchema from "./FaqSchema";
+import { withSeoAdditions } from "@/lib/seo-additions";
 // Renders one carried-over WordPress page or post in this site's design:
 // the shared header, the owner's words, and one booking button at the end.
 import type { Metadata } from "next";
@@ -52,8 +54,9 @@ export default function WpArticle({ page }: { page: WpPage }) {
     return (
       <>
         <JsonLd data={wpSchema(page)} />
+        <FaqSchema path={page.path} />
         <SiteNav />
-        <main className="wp-content wpx" dangerouslySetInnerHTML={{ __html: designedHtml(page.designed) }} />
+        <main className="wp-content wpx" dangerouslySetInnerHTML={{ __html: withSeoAdditions(page.path, designedHtml(page.designed)) }} />
         <section className="wpx-band wpx-cta">
           <div className="wpx-wrap wpx-head">
             <h2>Want to know what&apos;s holding your business back?</h2>
@@ -69,6 +72,7 @@ export default function WpArticle({ page }: { page: WpPage }) {
   return (
     <>
       <JsonLd data={wpSchema(page)} />
+        <FaqSchema path={page.path} />
       <SiteNav />
       <main style={{ maxWidth: 780, margin: "0 auto", padding: "64px 24px 96px", fontFamily: "var(--font-core, system-ui)" }}>
         {isPost ? (
@@ -80,7 +84,7 @@ export default function WpArticle({ page }: { page: WpPage }) {
             <p style={{ color: "var(--text-muted)", margin: "10px 0 0" }}>By Rich Soto, founder of Provo SEO Pros</p>
           </header>
         ) : null}
-        <article className="wp-content" dangerouslySetInnerHTML={{ __html: page.html }} />
+        <article className="wp-content" dangerouslySetInnerHTML={{ __html: withSeoAdditions(page.path, page.html) }} />
         <aside style={{ marginTop: 56, padding: "28px", borderRadius: "var(--radius-card, 14px)", background: "var(--surface-tint, #f2f8ff)", border: "1px solid var(--line-hairline)" }}>
           <p style={{ font: "var(--type-h3)", color: "var(--text-strong)", margin: 0 }}>Want to know what&apos;s holding your business back?</p>
           <p style={{ color: "var(--text-body)", margin: "8px 0 16px" }}>Book a free 30-minute Growth Audit. Pick a time on the calendar.</p>

@@ -34,7 +34,7 @@ export default function BlogIndex() {
       <section style={{ padding: "var(--space-9, 88px) 0 var(--space-7, 48px)" }}>
         <div style={wrap}>
           <p style={eyebrow}>The blog</p>
-          <h1 style={h1s}>Local SEO advice, written to be used.</h1>
+          <h1 style={h1s}>Local SEO advice, written to be used.</h1> <p style={{font: "var(--type-body, 16px/1.6 system-ui)", color: "var(--text-body, #3f3f3c)", margin: "12px 0 0"}}>These articles are published by Provo SEO Pros.</p>
           <p style={body}>
             Plain-English advice on local SEO, Google Business Profile and AI search, for local
             business owners who would rather understand what they&rsquo;re paying for.

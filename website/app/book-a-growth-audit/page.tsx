@@ -18,11 +18,12 @@ export default function Page() {
     <SiteNav />
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "96px 24px", fontFamily: "var(--font-core, system-ui)" }}>
       <p style={{ font: "var(--type-label)", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-muted, #73726e)" }}>Start here</p>
-      <h1 style={{ font: "var(--type-h1)", color: "var(--text-strong, #1a1a19)", margin: "10px 0 16px" }}>Book your free Growth Audit</h1>
-      <p style={{ color: "var(--text-body, #3f3f3c)", margin: 0 }}>
-        A free 30-minute call about your website, Google Business Profile and local search presence, and what&apos;s
-        getting in the way of more inquiries. We reply within one business day to set up your call.
-      </p>
+      <h1 style={{ font: "var(--type-h1)", color: "var(--text-strong, #1a1a19)", margin: "10px 0 16px" }}>Book your free Growth Audit</h1> <p style={{font: "var(--type-body, 16px/1.6 system-ui)", color: "var(--text-body, #3f3f3c)", margin: "12px 0 0"}}>Book a free Growth Audit with Provo SEO Pros.</p>
+      <ul style={{ color: "var(--text-body, #3f3f3c)", margin: 0, paddingLeft: 20 }}>
+        <li>A free 30-minute call about your website, Google Business Profile and local search presence, and what&apos;s
+        getting in the way of more inquiries.</li>
+        <li>We reply within one business day to set up your call.</li>
+      </ul>
       <form method="post" action="/api/lead/" style={{ display: "grid", gap: 18, marginTop: 32 }}><div aria-hidden="true" style={{position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden"}}><label>Leave this empty<input type="text" name="fax_number_2" tabIndex={-1} autoComplete="off" defaultValue="" /></label></div>
         <input type="hidden" name="form" value="book-a-growth-audit" /><FormGuard />
         <label style={lab}>Your name *<input name="name" required autoComplete="name" placeholder="Your name" style={field} /></label>
