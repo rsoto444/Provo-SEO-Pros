@@ -142,6 +142,11 @@ export class RecentTracker {
     return fresh.length > this.max;
   }
 
+  /** Forget a submission that was not delivered, so the visitor can try again. */
+  forget(key: string) {
+    this.hits.delete(key);
+  }
+
   private prune(t: number) {
     for (const [k, v] of this.hits) if (!v.some((x) => t - x < this.windowMs)) this.hits.delete(k);
   }

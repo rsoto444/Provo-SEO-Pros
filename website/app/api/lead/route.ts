@@ -3,6 +3,11 @@ import { site } from "@/lib/site.config";
 import { buildSummary, trimFields, validateLead, type LeadFields } from "@/lib/lead";
 import { checkSpam, fingerprint, RecentTracker, tooFast } from "@/lib/spam";
 import { emailBlockedSubmission } from "@/lib/spam-alert";
+import { deliverToGrowthOs, growthOsBody } from "@/lib/growth-os-lead";
+
+// Rollback: set LEAD_DESTINATION=highlevel in Vercel and redeploy, or change this default to "highlevel".
+// The original HighLevel delivery below is unchanged. There is no automatic fallback between destinations.
+const DEFAULT_LEAD_DESTINATION = "growth-os";
 
 // Every form on the site posts here; this forwards to the GHL inbound webhook.
 // /service-page collects the webhook up front and writes it into site.config.ts
@@ -139,6 +144,36 @@ export async function POST(request: Request) {
   if (drop) {
     await logDrop(drop, payload, ip, page);
     return thankYou();
+  }
+
+  const destination = process.env.LEAD_DESTINATION?.trim() || DEFAULT_LEAD_DESTINATION;
+  if (destination !== "highlevel") {
+    const failure = () => {
+      // Allow the visitor to retry the same message after a delivery failure.
+      repeats.forget(fingerprint(payload));
+      const res = new NextResponse(
+        `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Your request was not sent | Provo SEO Pros</title></head><body style="font-family:Arial,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1.25rem;line-height:1.5"><h1>We couldn't send your request</h1><p>Sorry, something went wrong and we couldn't confirm that we received your request. Please go back and try again, or email <a href="mailto:contact@provoseopros.com">contact@provoseopros.com</a>.</p><p><a href="/contact/">Return to the contact page</a></p></body></html>`,
+        { status: 502, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
+      );
+      res.cookies.set({
+        name: LEAD_COOKIE,
+        value: "",
+        path: "/",
+        maxAge: 0,
+        sameSite: "lax",
+        secure: requestIsHttps(request),
+        httpOnly: false,
+      });
+      return res;
+    };
+    if (destination !== "growth-os") return failure();
+    const { summary } = buildSummary(payload, page || payload.page || "", new Date().toISOString());
+    const delivered = await deliverToGrowthOs(
+      growthOsBody(payload, page, elapsed, summary),
+      request.headers.get("user-agent"),
+    );
+    if (!delivered) return failure();
+    return thankYouLead(leadFormName(payload.form));
   }
 
   const webhook = (site as Record<string, unknown>).leadWebhook as string | null | undefined;
