@@ -13,6 +13,12 @@ import JsonLd from "../_components/JsonLd";
 
 export const metadata = pageMeta({ title: "Local SEO and Marketing Services | Provo SEO Pros", description: "Local SEO, Google Business Profile, AI search, websites, CRM follow-up and Google Ads for local businesses in the US and Canada. Book a free Growth Audit.", path: "/services/" });
 
+const plainNames: Record<string, string> = {
+  "Website Design & Conversion Optimization": "Websites That Get You Calls",
+  "CRM Automation & Lead Follow-Up": "Automatic Follow-Up With New Customers",
+};
+const displayName = (name: string) => plainNames[name] ?? name;
+
 const wrap: CSSProperties = { maxWidth: "var(--container-max, 1160px)", margin: "0 auto", padding: "0 var(--gutter, 24px)" };
 const eyebrow: CSSProperties = { font: "var(--type-label)", letterSpacing: "var(--track-label)", textTransform: "uppercase", color: "var(--text-muted)" };
 const h1s: CSSProperties = { font: "var(--type-display)", letterSpacing: "var(--track-display)", color: "var(--text-strong)", margin: "var(--space-4) 0 0" };
@@ -30,12 +36,13 @@ export default function ServicesIndex() {
         <div style={wrap}>
           <p style={eyebrow}>What we do</p>
           <h1 style={h1s}>Services</h1>
+          <p style={body}>Local SEO plans start at $900/month plus $500 setup. CRM automation starts at $300/month plus $1,500 setup, and social media management starts at $750/month. <a href="/pricing/" style={{ color: "var(--text-link, #0b62c9)" }}>See Pricing</a>.</p>
           <p style={body}>
             Everything Provo SEO Pros does for local businesses across the United States and Canada.
             Not sure where to start? That&rsquo;s what the free 30-minute Growth Audit is for.
           </p>
           <p style={{ ...body, margin: "var(--space-5) 0 0" }}>
-            <a href="/contact/#book" style={{ display: "inline-block", padding: "12px 22px", borderRadius: "var(--radius-control, 999px)", background: "var(--surface-accent, #1a1a1a)", color: "var(--text-on-accent, #fff)", textDecoration: "none", font: "var(--type-button)" }}>Book a free Growth Audit</a>
+            <a href="https://crm.provoseopros.com/widget/bookings/rich-soto-calendar" style={{ display: "inline-block", padding: "12px 22px", borderRadius: "var(--radius-control, 999px)", background: "var(--surface-accent, #1a1a1a)", color: "var(--text-on-accent, #fff)", textDecoration: "none", font: "var(--type-button)" }}>Book a free Growth Audit</a>
           </p>
         </div>
       </section>
@@ -51,19 +58,13 @@ export default function ServicesIndex() {
         >
           <div style={{ ...wrap, display: "grid", gap: "var(--space-7, 48px)", gridTemplateColumns: "minmax(0,1fr) minmax(0,420px)", alignItems: "center" }}>
             <div>
-              <h2 style={h2s}>{s.page ? <a href={s.page} style={{ color: "inherit", textDecoration: "none" }}>{s.name}</a> : s.name}</h2>
+              <h2 style={h2s}>{displayName(s.name)}</h2>
               <p style={body}>{s.blurb}</p>
-              {s.more ? (
-                <p style={{ ...body, margin: "var(--space-3) 0 0" }}>
-                  <a href={s.more.href} style={{ color: "var(--text-link, #0b62c9)" }}>{s.more.label} &rarr;</a>
+              {(s.page || s.more) ? (
+                <p style={{ ...body, margin: "var(--space-4) 0 0" }}>
+                  <a href={s.page ?? s.more?.href} style={{ color: "var(--text-link, #0b62c9)" }}>See {displayName(s.name)} details &rarr;</a>
                 </p>
               ) : null}
-              <p style={{ ...body, margin: "var(--space-4) 0 0" }}>
-                {s.page ? (
-                  <><a href={s.page} style={{ color: "var(--text-link, #0b62c9)" }}>See how {s.name} works &rarr;</a><br /></>
-                ) : null}
-                <a href="/contact/#book" style={{ color: "var(--text-link, #0b62c9)" }}>Ask about {s.name} on a free Growth Audit call &rarr;</a>
-              </p>
             </div>
             <img
               src={s.photo}
@@ -88,7 +89,11 @@ export default function ServicesIndex() {
 
       <section style={{ padding: "var(--space-8, 64px) 0", borderTop: "1px solid var(--line-hairline, #e3e2de)" }}>
         <div style={wrap}>
-          <p style={{ ...body, margin: 0 }}>
+          <h2 style={h2s}>Not sure which service you need?</h2>
+          <p style={{ ...body, margin: "var(--space-5) 0 0" }}>
+            <a href="/contact/#book" style={{ display: "inline-block", padding: "12px 22px", borderRadius: "var(--radius-control, 999px)", background: "var(--surface-accent, #1a1a1a)", color: "var(--text-on-accent, #fff)", textDecoration: "none", font: "var(--type-button)" }}>Contact Us</a>
+          </p>
+          <p style={{ ...body, margin: "var(--space-5) 0 0" }}>
             <a href="/" style={{ color: "var(--text-link, #0b62c9)" }}>&larr; Back to the site</a>
           </p>
         </div>

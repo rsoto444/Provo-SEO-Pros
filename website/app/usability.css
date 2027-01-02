@@ -1,0 +1,83 @@
+
+/* Usability preview fixes, 2 January 2027 */
+.psp-menu-button { display: none; }
+@media (max-width: 760px) {
+  header .psp-mobile-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    gap: 10px 12px !important;
+  }
+  header .psp-mobile-row > :first-child { order: 0; margin-right: auto !important; }
+  header .psp-mobile-row > .psp-menu-button {
+    display: inline-flex !important;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #C5C4BF;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1A1A19;
+    font: 600 15px/1 var(--font-core, Archivo, sans-serif);
+    cursor: pointer;
+  }
+  header .psp-mobile-row > .psp-mobile-nav { order: 2; width: 100% !important; margin: 0 !important; }
+  header .psp-mobile-row > .psp-mobile-actions { order: 3; width: 100% !important; margin: 0 !important; }
+  header .psp-mobile-row:not(.psp-menu-open) > .psp-mobile-nav,
+  header .psp-mobile-row:not(.psp-menu-open) > .psp-mobile-actions { display: none !important; }
+  header .psp-mobile-row.psp-menu-open > .psp-mobile-nav {
+    display: flex !important;
+    flex-direction: column;
+    gap: 4px !important;
+  }
+  header .psp-mobile-row.psp-menu-open > .psp-mobile-nav a { padding-top: 10px !important; padding-bottom: 10px !important; }
+  header .psp-mobile-row.psp-menu-open > .psp-mobile-actions a[href^="tel:"] { display: inline-block !important; }
+  footer, main { scroll-margin-bottom: 80px; }
+}
+
+section.psp-readable-hero { background: #1D5AB4 !important; }
+section.psp-readable-hero h1 { color: #FFFFFF !important; }
+section.psp-readable-hero p { color: #E2F0FE !important; opacity: 1 !important; }
+
+form[action*="/api/lead"] label,
+form[action*="/api/lead"] label span:not(.psp-field-error),
+form[action*="/api/lead"] p,
+form[action*="/api/lead"] span[style*="--type-caption"] {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+form[action*="/api/lead"] label { font-size: 15px !important; }
+.psp-field-error {
+  display: block;
+  color: #B52D24;
+  font: 600 14px/1.45 var(--font-core, Archivo, sans-serif);
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 4px;
+}
+form [aria-invalid="true"] { border-color: #B52D24 !important; outline: 2px solid #B52D24; outline-offset: 1px; }
+
+main a.psp-has-next-step { flex-direction: column; height: auto !important; white-space: normal !important; gap: 2px !important; text-align: center; }
+.psp-next-step { display: block; font: 400 12px/1.35 var(--font-core, Archivo, sans-serif); letter-spacing: normal; text-transform: none; white-space: normal; opacity: .95; margin-top: 3px; }
+
+@media (max-width: 760px) {
+  header .psp-mobile-row.psp-menu-open > .psp-mobile-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    height: auto !important;
+  }
+  header .psp-mobile-row.psp-menu-open > .psp-mobile-actions a {
+    max-width: 100% !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+  }
+}

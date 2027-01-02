@@ -30,8 +30,8 @@ const heroCard = `<div class="wpx-hero-side wpx-card wpx-offer">
     <li>You get a recommended starting point</li>
     <li>Scope and pricing are confirmed in writing before any work begins</li>
   </ul>
-  <a href="/book-a-growth-audit/" class="wp-btn">Book a free Growth Audit</a>
-  <p class="wpx-small">We reply within one business day · Mon to Fri, 9am to 5pm MT</p>
+  <a href="https://crm.provoseopros.com/widget/bookings/rich-soto-calendar" class="wp-btn">Book a free Growth Audit</a>
+  <p class="wpx-small">Pick a time on the calendar · Mon to Fri, 9am to 5pm MT</p>
 </div>`;
 const reviewBand = `<section class="wpx-band wpx-review"><div class="wpx-wrap"><div class="wpx-head"><p class="wp-kicker">Kind words</p><h2>What clients say</h2></div>
   <figure class="wpx-card wpx-quote"><p class="wpx-stars" aria-label="5 out of 5 stars">★★★★★</p>
@@ -57,8 +57,8 @@ export default function WpArticle({ page }: { page: WpPage }) {
         <section className="wpx-band wpx-cta">
           <div className="wpx-wrap wpx-head">
             <h2>Want to know what&apos;s holding your business back?</h2>
-            <p>Book a free 30-minute Growth Audit. We reply within one business day.</p>
-            <div className="wpx-actions"><a href="/book-a-growth-audit/" className="wp-btn">Book a free Growth Audit</a></div>
+            <p>Book a free 30-minute Growth Audit. Pick a time on the calendar.</p>
+            <div className="wpx-actions"><a href="https://crm.provoseopros.com/widget/bookings/rich-soto-calendar" className="wp-btn">Book a free Growth Audit</a></div>
           </div>
         </section>
       </>
@@ -83,8 +83,8 @@ export default function WpArticle({ page }: { page: WpPage }) {
         <article className="wp-content" dangerouslySetInnerHTML={{ __html: page.html }} />
         <aside style={{ marginTop: 56, padding: "28px", borderRadius: "var(--radius-card, 14px)", background: "var(--surface-tint, #f2f8ff)", border: "1px solid var(--line-hairline)" }}>
           <p style={{ font: "var(--type-h3)", color: "var(--text-strong)", margin: 0 }}>Want to know what&apos;s holding your business back?</p>
-          <p style={{ color: "var(--text-body)", margin: "8px 0 16px" }}>Book a free 30-minute Growth Audit. We reply within one business day.</p>
-          <a href="/book-a-growth-audit/" className="wp-btn">Book a free Growth Audit</a>
+          <p style={{ color: "var(--text-body)", margin: "8px 0 16px" }}>Book a free 30-minute Growth Audit. Pick a time on the calendar.</p>
+          <a href="https://crm.provoseopros.com/widget/bookings/rich-soto-calendar" className="wp-btn">Book a free Growth Audit</a>
         </aside>
       </main>
     </>
