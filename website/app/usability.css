@@ -81,3 +81,23 @@ main a.psp-has-next-step { flex-direction: column; height: auto !important; whit
     box-sizing: border-box !important;
   }
 }
+
+/* Written-audit form sits below the sticky header. */
+form#request { scroll-margin-top: 100px; }
+
+/* Keep the homepage's first booking button clear of the chat button on phones. */
+@media (max-width: 760px) {
+  section.psp-home-hero { padding-top: 32px !important; }
+  section.psp-home-hero > .gw-container { gap: 18px !important; }
+  section.psp-home-hero h1 { font-size: clamp(30px, 9.2vw, 44px) !important; line-height: 1.1 !important; }
+  section.psp-home-hero .psp-home-actions {
+    box-sizing: border-box;
+    width: 100%;
+    padding-right: 72px;
+    justify-content: flex-start !important;
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  section.psp-home-hero .psp-home-actions a { box-sizing: border-box; width: 100%; }
+  footer { padding-bottom: 80px; }
+}
