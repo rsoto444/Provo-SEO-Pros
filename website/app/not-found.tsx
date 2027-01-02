@@ -1,8 +1,11 @@
+import SiteNav from "./_components/SiteNav";
 import { site } from "@/lib/site.config";
 
 // A dead end loses a customer who was already looking for you.
 export default function NotFound() {
   return (
+    <>
+    <SiteNav />
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
       <h1 className="text-3xl font-bold">That page has moved or never existed</h1>
       <p className="mt-3 text-gray-600">Here's where most people were heading:</p>
@@ -17,5 +20,6 @@ export default function NotFound() {
         Or just call {site.phone}
       </a>
     </div>
+    </>
   );
 }
