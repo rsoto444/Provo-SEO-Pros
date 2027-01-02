@@ -359,36 +359,6 @@
       }
     ]
   },
-  "/service/ai-seo/": {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is AI SEO?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AI SEO is the process of making your business easier for modern search systems and AI-driven search experiences to understand. It focuses on entity clarity, semantic content, schema opportunities, FAQs, direct answers, topical authority, and structured page relationships."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does AI SEO replace traditional SEO?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. AI SEO does not replace traditional SEO. It builds on the same foundation by adding clearer structure, better context, answer-ready content, entity optimization, and semantic relationships."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does AI SEO matter for local businesses?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AI SEO matters because local buyers increasingly ask detailed questions and compare businesses through search experiences that rely on clear information, structured answers, reviews, local relevance, and topical authority."
-        }
-      }
-    ]
-  },
   "/service/growth-engine/": {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -445,6 +415,46 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "The timeline depends on your website condition, service market, competition, current authority, number of locations, quality of assets, speed of approvals, technical needs, and the scope of work. Provo SEO Pros does not promise ranking or traffic timelines."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does AI SEO matter for local businesses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI SEO matters because local buyers increasingly ask detailed questions and compare businesses through search experiences that rely on clear information, structured answers, reviews, local relevance, and topical authority."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is included in AI SEO services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI SEO services can include entity optimization, semantic content improvements, FAQ formatting, schema opportunities, internal linking, topical guide planning, service-page improvements, local SEO alignment, and answer-ready content structure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can AI SEO help my service pages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AI SEO can improve service pages by clarifying the service, buyer problem, process, related topics, FAQs, service areas, proof, internal links, and next-step CTAs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does AI SEO fit into the Growth Engine System?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AI SEO is part of the visibility and understanding layer of the Growth Engine System. It should connect to traditional SEO, website conversion, Google Business Profile, CRM automation, PPC, social media, and lead follow-up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get started?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with a free Growth Audit. Provo SEO Pros will review your current SEO foundation, AI search readiness, service pages, entity clarity, schema opportunities, FAQs, internal links, conversion paths, and follow-up system."
         }
       }
     ]
